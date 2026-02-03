@@ -10,16 +10,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <!-- Design System CSS -->
-    <link rel="stylesheet" href="/static/css/design-system.css?v=3" />
-    <link rel="stylesheet" href="/static/css/components.css?v=3" />
-    <link rel="stylesheet" href="/static/css/home.css?v=3" />
-    <link rel="stylesheet" href="/static/css/main.css?v=8" />
+    <link rel="stylesheet" href="/static/css/design-system.css?v=12" />
+    <link rel="stylesheet" href="/static/css/components.css?v=12" />
+    <link rel="stylesheet" href="/static/css/home.css?v=12" />
+    <link rel="stylesheet" href="/static/css/methodology-detail.css?v=12" />
+    <link rel="stylesheet" href="/static/css/main.css?v=12" />
     <!-- Theme toggle (load early to prevent flash) -->
-    <script src="/static/js/theme-toggle.js?v=2"></script>
+    <script src="/static/js/theme-toggle.js?v=12"></script>
     <!-- Other scripts -->
     <script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
-    <script src="/static/js/app.js?v=5" defer></script>
+    <script src="/static/js/app.js?v=12" defer></script>
   </head>
   <body>
     <div class="bg-pattern"></div>
@@ -31,10 +32,10 @@
           <div class="logo-icon">Λ</div>
           <div class="logo-text">Lottery <span>Lab</span></div>
         </a>
-        <nav class="nav-links">
-          <a href="/" class="nav-link">{{ nav_home }}</a>
-          <a href="/app" class="nav-link active">{{ nav_analyzer }}</a>
-          <a href="/methodology" class="nav-link">{{ nav_methodology }}</a>
+        <nav class="nav">
+          <a href="/">{{ nav_home }}</a>
+          <a href="/app" class="active">{{ nav_analyzer }}</a>
+          <a href="/methodology">{{ nav_methodology }}</a>
         </nav>
         <div class="header-actions">
           <!-- Language Switch -->
@@ -48,8 +49,16 @@
           </div>
           <!-- Theme Toggle -->
           <button id="theme-toggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
-            <span class="icon-sun">☀️</span>
-            <span class="icon-moon">🌙</span>
+            <span class="icon-sun">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+              </svg>
+            </span>
+            <span class="icon-moon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+            </span>
           </button>
         </div>
       </div>
@@ -76,12 +85,38 @@
 
         <div class="sidebar-section">
           <div class="sidebar-title">{{ methods }}</div>
-          <a href="#" class="sidebar-item active" hx-get="/partials/frequency" hx-target="#main-content" hx-swap="innerHTML"><span>📈</span><span>{{ frequency_analysis }}</span><span class="duration">15 min</span></a>
-          <a href="#" class="sidebar-item" hx-get="/partials/randomness" hx-target="#main-content" hx-swap="innerHTML"><span>🎲</span><span>{{ randomness_tests }}</span><span class="duration">10 min</span></a>
-          <a href="#" class="sidebar-item" hx-get="/partials/generator" hx-target="#main-content" hx-swap="innerHTML"><span>🎯</span><span>{{ number_generator }}</span><span class="duration">5 min</span></a>
-          <a href="#" class="sidebar-item" hx-get="/partials/patterns" hx-target="#main-content" hx-swap="innerHTML"><span>🔍</span><span>{{ pattern_analysis }}</span><span class="duration">15 min</span></a>
-          <a href="#" class="sidebar-item" hx-get="/partials/correlation" hx-target="#main-content" hx-swap="innerHTML"><span>🔗</span><span>{{ correlation_heatmap }}</span><span class="duration">12 min</span></a>
-          <a href="#" class="sidebar-item" hx-get="/partials/trends" hx-target="#main-content" hx-swap="innerHTML"><span>📊</span><span>{{ time_series }}</span><span class="duration">10 min</span></a>
+          <nav class="sidebar-nav">
+            <a href="#" class="sidebar-link active" hx-get="/partials/frequency" hx-target="#main-content" hx-swap="innerHTML">
+              <span class="icon">📈</span>
+              <span>{{ frequency_analysis }}</span>
+              <span class="badge">15 min</span>
+            </a>
+            <a href="#" class="sidebar-link" hx-get="/partials/randomness" hx-target="#main-content" hx-swap="innerHTML">
+              <span class="icon">🎲</span>
+              <span>{{ randomness_tests }}</span>
+              <span class="badge">10 min</span>
+            </a>
+            <a href="#" class="sidebar-link" hx-get="/partials/generator" hx-target="#main-content" hx-swap="innerHTML">
+              <span class="icon">🎯</span>
+              <span>{{ number_generator }}</span>
+              <span class="badge">5 min</span>
+            </a>
+            <a href="#" class="sidebar-link" hx-get="/partials/patterns" hx-target="#main-content" hx-swap="innerHTML">
+              <span class="icon">🔍</span>
+              <span>{{ pattern_analysis }}</span>
+              <span class="badge">15 min</span>
+            </a>
+            <a href="#" class="sidebar-link" hx-get="/partials/correlation" hx-target="#main-content" hx-swap="innerHTML">
+              <span class="icon">🔗</span>
+              <span>{{ correlation_heatmap }}</span>
+              <span class="badge">12 min</span>
+            </a>
+            <a href="#" class="sidebar-link" hx-get="/partials/trends" hx-target="#main-content" hx-swap="innerHTML">
+              <span class="icon">📊</span>
+              <span>{{ time_series }}</span>
+              <span class="badge">10 min</span>
+            </a>
+          </nav>
         </div>
       </aside>
 
@@ -226,6 +261,7 @@
         </p>
         <div class="footer-links">
           <a href="https://github.com/bartoszclapinski/LotteryLAB" target="_blank" rel="noopener">GitHub</a>
+          <a href="/">{{ nav_home }}</a>
           <a href="/methodology">{{ nav_methodology }}</a>
         </div>
       </div>
