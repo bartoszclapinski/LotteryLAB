@@ -150,3 +150,14 @@ Conventions: [UTC ISO date] (optional sprint-day) — entry
 - ✅ Script `cleanup_test_data.py` confirms: "No test records found. Database is clean."
 - ✅ Max draw_number = 9377 (real historical data only)
 - ✅ Sprint 002.5 now ~98% complete — only optional P2 tasks remaining
+
+- 2025-02-03 — **Navigation UX Improvements** 🧭
+- ✅ Unified navigation across ALL pages — consistent 3-link nav: Home | Metodologia | Analizator
+- ✅ Removed "Docs" link from navigation (methodology IS the documentation)
+- ✅ Removed anchor links (#features, #how-it-works) from global nav on homepage
+- ✅ Added main navigation to all 6 methodology detail pages (replaced breadcrumb-only nav)
+- ✅ Added prominent "Zacznij od podstaw" CTA button on methodology page hero section
+- ✅ Added "Zacznij od podstaw" button to homepage hero section (3 CTAs now)
+- ✅ Updated all footers for consistency
+- Files modified: `home.html`, `methodology.html`, `methodology/*.html` (6 files)
+- 🎯 Sprint 002.5 UX polish complete — only optional P2 tasks remaining (URL i18n, multi-lottery)

@@ -56,14 +56,15 @@ Status: ✅ Completed, 🚧 In Progress, 📋 Planned
 36. [P1][E8][S:M] ✅ `methodology/entropy.html` — Detail page
 37. [P1][E8][S:M] ✅ `methodology/monte-carlo.html` — Detail page (500+ lines, interactive demo)
 
-### Phase 4: App & Cleanup 🚧
+### Phase 4: App & Cleanup ✅
 38. [P2][E8][S:M] ✅ Move analyzer to /app route
 39. [P2][E8][S:M] 📋 Multi-lottery selector UI
 40. [P1][E8][S:S] ✅ Cleanup test data (999997/999998) — verified clean
+41. [P1][E8][S:M] ✅ Navigation consistency audit — unified nav across all pages (2025-02-03)
 
 ### Phase 5: I18n 🚧
-41. [P1][E8][S:M] ✅ Expand translations for new pages (homepage, methodology)
-42. [P2][E8][S:S] 📋 URL-based i18n (/pl/..., /en/...)
+42. [P1][E8][S:M] ✅ Expand translations for new pages (homepage, methodology)
+43. [P2][E8][S:S] 📋 URL-based i18n (/pl/..., /en/...)
 
 ---
 
@@ -102,9 +103,9 @@ Status: ✅ Completed, 🚧 In Progress, 📋 Planned
 - API client work is blocked pending Lotto OpenAPI key; using CSV/MBNet ✅
 - Maintain educational positioning; avoid "prediction" claims ✅
 - Current data: ~9300+ historical draws from 1957
-- Sprint 002.5 is ~98% complete — only optional P2 tasks remaining (URL i18n, multi-lottery)
+- Sprint 002.5 is ~99% complete — only optional P2 tasks remaining (URL i18n, multi-lottery, Lighthouse audit)
 
 ---
 
-*Last updated: 2025-01-09*
+*Last updated: 2025-02-03*
 

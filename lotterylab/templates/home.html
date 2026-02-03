@@ -27,10 +27,9 @@
           <div class="logo-text">Lottery <span>Lab</span></div>
         </a>
         <nav class="nav">
-          <a href="#features">{{ i18n.features }}</a>
-          <a href="#how-it-works">{{ i18n.how_it_works }}</a>
-          <a href="/methodology">{{ i18n.methodology }}</a>
-          <a href="/docs">{{ i18n.docs }}</a>
+          <a href="/" class="active">{{ i18n.nav_home }}</a>
+          <a href="/methodology">{{ i18n.nav_methodology }}</a>
+          <a href="/app">{{ i18n.nav_analyzer }}</a>
         </nav>
         <div class="header-actions">
           <!-- Language Switch -->
@@ -80,8 +79,11 @@
             <a href="/app" class="btn btn-primary">
               🔬 {{ i18n.start_analysis }}
             </a>
+            <a href="/methodology/chi-square" class="btn btn-secondary">
+              📖 {{ i18n.meth_start_basics }}
+            </a>
             <a href="#how-it-works" class="btn btn-ghost">
-              📖 {{ i18n.learn_more }}
+              ❓ {{ i18n.learn_more }}
             </a>
           </div>
 
@@ -274,8 +276,8 @@
         </p>
         <div class="footer-links">
           <a href="https://github.com/bartoszclapinski/LotteryLAB" target="_blank" rel="noopener">GitHub</a>
-          <a href="/docs">{{ i18n.docs }}</a>
-          <a href="/methodology">{{ i18n.methodology }}</a>
+          <a href="/methodology">{{ i18n.nav_methodology }}</a>
+          <a href="/app">{{ i18n.nav_analyzer }}</a>
         </div>
       </div>
     </footer>
