@@ -36,7 +36,7 @@ Status: ✅ Completed, 🚧 In Progress, 📋 Planned
 24. [P1][E7][S:S] ✅ Auto-update on server startup (lifespan handler)
 25. [P1][E3][S:M] ✅ UI alignment with design mockup (Stats Grid, Formula Box, Progress Bar, Monte Carlo demo)
 
-## Sprint 002.5 — UI Redesign 🚧 (~98% Complete)
+## Sprint 002.5 — UI Redesign ✅ (~99% Complete)
 
 ### Phase 1: Design System ✅
 26. [P1][E8][S:M] ✅ `design-system.css` — CSS variables, design tokens (430+ lines)
@@ -61,10 +61,11 @@ Status: ✅ Completed, 🚧 In Progress, 📋 Planned
 39. [P2][E8][S:M] 📋 Multi-lottery selector UI
 40. [P1][E8][S:S] ✅ Cleanup test data (999997/999998) — verified clean
 41. [P1][E8][S:M] ✅ Navigation consistency audit — unified nav across all pages (2025-02-03)
+42. [P1][E8][S:L] ✅ **Analyzer Dark Mode Fix** — CSS refaktoryzacja + Plotly charts (2025-02-03)
 
 ### Phase 5: I18n 🚧
-42. [P1][E8][S:M] ✅ Expand translations for new pages (homepage, methodology)
-43. [P2][E8][S:S] 📋 URL-based i18n (/pl/..., /en/...)
+43. [P1][E8][S:M] ✅ Expand translations for new pages (homepage, methodology)
+44. [P2][E8][S:S] 📋 URL-based i18n (/pl/..., /en/...)
 
 ---
 

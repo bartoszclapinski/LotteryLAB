@@ -5,7 +5,7 @@
 - **Scope:** 
   - IN: Design system, homepage, metodologia, themes, cleanup, i18n
   - OUT: Nowe funkcje analityczne, ML, deployment
-- **Status:** ✅ ~98% Complete (Only optional P2 tasks remaining)
+- **Status:** ✅ ~99% Complete (Only optional P2 tasks remaining)
 
 ---
 
@@ -20,8 +20,9 @@
 | D5 | Dark/Light theme toggle | P1 | ✅ Done |
 | D6 | Test data cleanup (999997/999998) | P1 | ✅ Done (already clean) |
 | D7 | App route restructure (/app) | P2 | ✅ Done |
-| D8 | Multi-lottery selector UI | P2 | 📋 Pending |
-| D9 | URL-based i18n | P2 | 📋 Pending |
+| D8 | **Analyzer Dark Mode Fix** | P1 | ✅ Done |
+| D9 | Multi-lottery selector UI | P2 | 📋 Pending |
+| D10 | URL-based i18n | P2 | 📋 Pending |
 
 ---
 
@@ -143,6 +144,48 @@
   - Cross-browser testing
   - Lighthouse audit
 
+### Phase 6: Analyzer Dark Mode Fix ✅ COMPLETE (2025-02-03)
+
+**Problem:** Analizator (`/app`) nie respektuje dark mode — hardkodowane kolory w `main.css`
+
+- [x] **T6.1** Refaktoryzacja `main.css` — Sidebar ✅
+  - `.sidebar-item`, `.sidebar-title`, `.form-field`
+  - Zamiana hardkodowanych kolorów (#f8f9fa, #202124, #5f6368) na zmienne CSS
+
+- [x] **T6.2** Refaktoryzacja `main.css` — Main content ✅
+  - `.breadcrumb`, `h1`, `.subtitle`
+
+- [x] **T6.3** Refaktoryzacja `main.css` — Stats cards ✅
+  - `.stat-card`, `.stat-value`, `.stat-label`, `.stat-description`
+
+- [x] **T6.4** Refaktoryzacja `main.css` — Formula box ✅
+  - `.formula-box`, `.formula`, `.formula-desc`, `.formula-grid`
+
+- [x] **T6.5** Refaktoryzacja `main.css` — Interactive demo (Monte Carlo) ✅
+  - `.interactive-demo`, `.demo-result-*`, `.btn-demo`, `.slider`
+
+- [x] **T6.6** Refaktoryzacja `main.css` — Right panel ✅
+  - `.right-panel`, `.info-card`, `.page-toc`, `.related-card`
+
+- [x] **T6.7** Refaktoryzacja `main.css` — Progress bar ✅
+  - `.progress-section`, `.progress-bar`, `.progress-fill`
+
+- [x] **T6.8** Refaktoryzacja `main.css` — Analysis cards ✅
+  - `.result-box`, `.correlation-*`, `.heatmap-*`, `.insight-*`
+
+- [x] **T6.9** Refaktoryzacja `main.css` — Pozostałe ✅
+  - `.streak-*`, `.trend-*`, `.record-*`
+
+- [x] **T6.10** Dark mode dla wykresów Plotly (`app.js`) ✅
+  - Funkcja `getPlotlyTheme()` — wykrywa `data-theme`
+  - Update `renderFrequencyChart()` — dynamiczne kolory
+  - MutationObserver na zmianę motywu — re-render wykresów
+
+- [x] **T6.11** Drobne poprawki UI ✅
+  - Footer — dodany link Home
+
+**Zakres zmian:** ~100 linii CSS + ~35 linii JS
+
 ---
 
 ## ✅ Acceptance Criteria
@@ -256,9 +299,13 @@
 1. ~~**Create `monte-carlo.html`**~~ ✅ DONE (2025-01-07)
 2. ~~**Cleanup test data**~~ ✅ VERIFIED CLEAN (2025-01-09)
 3. ~~**Navigation consistency audit**~~ ✅ DONE (2025-02-03)
-4. **URL-based i18n** (optional, P2) — ~4 hours
-5. **Multi-lottery selector** (optional, P2) — ~3 hours
-6. **Lighthouse audit** — ~1 hour
+4. ~~**Analyzer Dark Mode Fix**~~ ✅ DONE (2025-02-03)
+   - CSS refaktoryzacja (~100 linii)
+   - Plotly charts dark mode (~35 linii JS)
+   - Footer link Home
+5. **URL-based i18n** (optional, P2) — ~4 hours
+6. **Multi-lottery selector** (optional, P2) — ~3 hours
+7. **Lighthouse audit** — ~1 hour
 
 ---
 
@@ -275,6 +322,30 @@ Files modified:
 - `home.html` — unified nav, added "Start with basics" CTA
 - `methodology.html` — unified nav, added hero CTA
 - `methodology/*.html` (6 files) — replaced breadcrumb with main nav
+
+### Day 12 (2025-02-03) — Analyzer Dark Mode Fix
+- ✅ **Refaktoryzacja `main.css`** — zamiana ~50 hardkodowanych kolorów na zmienne CSS
+  - Sidebar, Main content, Stats cards, Formula box
+  - Interactive demo, Right panel, Progress bar
+  - Analysis cards, Trends/Streaks sections
+- ✅ **Usunięto duplikaty zmiennych CSS** — `main.css` teraz używa tylko `design-system.css`
+- ✅ **Dark mode dla Plotly charts** (`app.js`)
+  - Nowa funkcja `getPlotlyTheme()` — wykrywa aktywny motyw
+  - Dynamiczne kolory dla wykresów (dostosowane do design-system)
+  - MutationObserver na zmianę `data-theme` — automatyczny re-render
+- ✅ **Ujednolicenie UI z metodologią**
+  - Dodano `methodology-detail.css` do analizatora
+  - Zmieniono nav z `.nav-links` na `.nav` (zgodne z metodologią)
+  - Zmieniono sidebar z `.sidebar-item` na `.sidebar-link` (zgodne z metodologią)
+  - Theme toggle z SVG ikonami zamiast emoji
+  - Czcionka `Space Grotesk` zamiast Roboto
+- ✅ **Footer** — dodany link Home
+
+Files modified:
+- `static/css/main.css` — refaktoryzacja zmiennych, usunięcie duplikatów
+- `static/css/components.css` — style dla theme toggle icons
+- `static/js/app.js` — Plotly dark mode + selektory `.sidebar-link`
+- `templates/index.html` — nowa struktura HTML, dodano methodology-detail.css
 
 ---
 

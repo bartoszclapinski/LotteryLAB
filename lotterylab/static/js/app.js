@@ -1,4 +1,19 @@
 (function(){
+  // ===== Theme Detection for Plotly =====
+  function getPlotlyTheme() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    return {
+      isDark,
+      barColor: isDark ? '#3b82f6' : '#0066CC',        // accent-blue
+      lineColor: isDark ? '#f59e0b' : '#B25E00',       // accent-amber
+      bgColor: isDark ? '#12121a' : '#ffffff',         // bg-secondary
+      paperColor: isDark ? '#12121a' : '#ffffff',      // bg-secondary
+      textColor: isDark ? '#f8fafc' : '#202124',       // text-primary
+      gridColor: isDark ? '#1e293b' : '#e8eaed',       // border-primary
+      legendBg: isDark ? 'rgba(18,18,26,0.9)' : 'rgba(255,255,255,0.9)'
+    };
+  }
+
   // ===== Chart Rendering =====
   function renderFrequencyChart(root){
     if(!root) return;
@@ -7,11 +22,33 @@
     let data;
     try{ data = JSON.parse(el.dataset.json || '{}'); }catch{ data = {}; }
     const expected = parseFloat(el.dataset.expected || '0');
+    const theme = getPlotlyTheme();
     const x = Array.from({length: 49}, (_, i) => i + 1);
     const y = x.map(n => data[n] || 0);
-    const trace = { x, y, type: 'bar', marker: {color: '#0066CC'}, name: 'Observed' };
-    const traceExp = { x, y: x.map(()=> expected), type: 'scatter', mode: 'lines', line: {color:'#B25E00', dash:'dot'}, name: 'Expected' };
-    const layout = { margin: {l:30,r:10,b:30,t:10}, height: 300, xaxis:{dtick:1}, yaxis:{title:'Count'}, legend:{orientation:'h'} };
+    const trace = { x, y, type: 'bar', marker: {color: theme.barColor}, name: 'Observed' };
+    const traceExp = { x, y: x.map(()=> expected), type: 'scatter', mode: 'lines', line: {color: theme.lineColor, dash:'dot'}, name: 'Expected' };
+    const layout = { 
+      margin: {l:40,r:10,b:30,t:10}, 
+      height: 300, 
+      xaxis: {
+        dtick: 1,
+        color: theme.textColor,
+        gridcolor: theme.gridColor
+      }, 
+      yaxis: {
+        title: 'Count',
+        color: theme.textColor,
+        gridcolor: theme.gridColor
+      }, 
+      legend: {
+        orientation: 'h',
+        bgcolor: theme.legendBg,
+        font: { color: theme.textColor }
+      },
+      paper_bgcolor: theme.paperColor,
+      plot_bgcolor: theme.bgColor,
+      font: { color: theme.textColor }
+    };
     Plotly.newPlot(el, [trace, traceExp], layout, {displayModeBar:false});
   }
 
@@ -38,7 +75,7 @@
     currentIndex = index;
     
     // Update sidebar active state
-    const sidebarItems = document.querySelectorAll('.sidebar-item[hx-get]');
+    const sidebarItems = document.querySelectorAll('.sidebar-link[hx-get]');
     sidebarItems.forEach((item, i) => {
       item.classList.toggle('active', i === index);
     });
@@ -63,7 +100,7 @@
     if (nextBtn) nextBtn.addEventListener('click', () => navigateToTopic(currentIndex + 1));
     
     // Sidebar item clicks
-    const sidebarItems = document.querySelectorAll('.sidebar-item[hx-get]');
+    const sidebarItems = document.querySelectorAll('.sidebar-link[hx-get]');
     sidebarItems.forEach((item, i) => {
       item.addEventListener('click', () => {
         currentIndex = i;
@@ -74,6 +111,16 @@
         updateProgress();
       });
     });
+    
+    // Re-render charts when theme changes
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.attributeName === 'data-theme') {
+          renderFrequencyChart(document);
+        }
+      });
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   });
 
   document.body.addEventListener('htmx:afterSwap', (e) => {

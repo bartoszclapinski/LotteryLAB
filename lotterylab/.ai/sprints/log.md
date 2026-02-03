@@ -160,4 +160,22 @@ Conventions: [UTC ISO date] (optional sprint-day) — entry
 - ✅ Added "Zacznij od podstaw" button to homepage hero section (3 CTAs now)
 - ✅ Updated all footers for consistency
 - Files modified: `home.html`, `methodology.html`, `methodology/*.html` (6 files)
-- 🎯 Sprint 002.5 UX polish complete — only optional P2 tasks remaining (URL i18n, multi-lottery)
+
+- 2025-02-03 — **Analyzer Dark Mode Fix** 🌙
+- ✅ **Refaktoryzacja `main.css`** — ~50 hardkodowanych kolorów → zmienne CSS
+  - Sidebar, Main content, Stats cards, Formula box
+  - Interactive demo, Right panel, Progress bar
+  - Analysis cards, Correlation, Heatmap, Insights, Trends, Streaks
+- ✅ **Usunięto duplikaty zmiennych CSS** — `main.css` teraz korzysta tylko z `design-system.css`
+- ✅ **Dark mode dla Plotly charts** (`app.js`)
+  - `getPlotlyTheme()` — wykrywa aktywny motyw
+  - Dynamiczne kolory dostosowane do design-system
+  - MutationObserver — automatyczny re-render przy zmianie motywu
+- ✅ **Ujednolicenie UI analizatora z metodologią**
+  - Dodano `methodology-detail.css` do analizatora
+  - Nav: `.nav-links` → `.nav` (zgodne z metodologią)
+  - Sidebar: `.sidebar-item` → `.sidebar-link` (zgodne z metodologią)
+  - Theme toggle: emoji → SVG icons
+  - Czcionka: Roboto → Space Grotesk (`--font-sans`)
+- ✅ **Footer** — dodany link Home
+- 🎯 Sprint 002.5 ~99% complete — only optional P2 tasks remaining
