@@ -255,11 +255,28 @@
 
 1. ~~**Create `monte-carlo.html`**~~ ✅ DONE (2025-01-07)
 2. ~~**Cleanup test data**~~ ✅ VERIFIED CLEAN (2025-01-09)
-3. **URL-based i18n** (optional, P2) — ~4 hours
-4. **Multi-lottery selector** (optional, P2) — ~3 hours
-5. **Lighthouse audit** — ~1 hour
+3. ~~**Navigation consistency audit**~~ ✅ DONE (2025-02-03)
+4. **URL-based i18n** (optional, P2) — ~4 hours
+5. **Multi-lottery selector** (optional, P2) — ~3 hours
+6. **Lighthouse audit** — ~1 hour
+
+---
+
+### Day 12 (2025-02-03) — Navigation UX Improvements
+- ✅ **Unified navigation across all pages** — consistent 3-link nav (Home | Methodology | Analyzer)
+- ✅ Removed "Docs" link (methodology IS the documentation)
+- ✅ Removed anchor links (#features, #how-it-works) from global navigation
+- ✅ Added main navigation to all 6 methodology detail pages (replaced breadcrumb-only nav)
+- ✅ Added prominent "Start with basics" CTA on methodology page hero section
+- ✅ Added "Start with basics" button to homepage hero section
+- ✅ Updated footers for consistency
+
+Files modified:
+- `home.html` — unified nav, added "Start with basics" CTA
+- `methodology.html` — unified nav, added hero CTA
+- `methodology/*.html` (6 files) — replaced breadcrumb with main nav
 
 ---
 
 *Sprint created: 2025-12-11*
-*Last updated: 2025-01-06*
+*Last updated: 2025-02-03*
